@@ -4,6 +4,7 @@ import Register from './pages/Register.jsx'
 import Discover from './pages/Discover.jsx'
 import Settings from './pages/Settings.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
+import ProductDetail from './pages/ProductDetail.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import AppLayout from './components/AppLayout.jsx'
 
@@ -13,6 +14,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/u/:username" element={<PublicProfile />} />
+      <Route path="/products/:id" element={<ProductDetail />} />
 
       <Route
         element={

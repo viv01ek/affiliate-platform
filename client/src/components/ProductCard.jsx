@@ -1,14 +1,14 @@
+import { Link } from 'react-router-dom'
+import { formatPrice } from '../utils/formatPrice.js'
+
 export default function ProductCard({ product }) {
-  const price =
-    product.price !== null && product.price !== undefined
-      ? new Intl.NumberFormat(undefined, {
-          style: 'currency',
-          currency: product.currency,
-        }).format(Number(product.price))
-      : null
+  const price = formatPrice(product.price, product.currency)
 
   return (
-    <div className="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+    <Link
+      to={`/products/${product.id}`}
+      className="bg-white rounded-xl shadow overflow-hidden flex flex-col hover:shadow-md transition-shadow"
+    >
       {product.imageUrl ? (
         <img
           src={product.imageUrl}
@@ -35,6 +35,6 @@ export default function ProductCard({ product }) {
           <span className="text-xs text-gray-400">{product.provider.name}</span>
         </div>
       </div>
-    </div>
+    </Link>
   )
 }
