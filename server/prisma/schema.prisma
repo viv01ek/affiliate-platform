@@ -12,6 +12,11 @@ enum Role {
   ADMIN
 }
 
+enum ProductStatus {
+  ACTIVE
+  HIDDEN
+}
+
 model User {
   id           String    @id @default(uuid())
   email        String    @unique
@@ -47,4 +52,47 @@ model Session {
 
   @@index([userId])
   @@map("sessions")
+}
+
+model AffiliateProvider {
+  id        String    @id @default(uuid())
+  name      String
+  slug      String    @unique
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  products  Product[]
+
+  @@map("affiliate_providers")
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String    @unique
+  slug     String    @unique
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String        @id @default(uuid())
+  title       String
+  description String?
+  imageUrl    String?       @map("image_url")
+  price       Decimal?      @db.Decimal(10, 2)
+  currency    String        @default("USD")
+  externalUrl String        @map("external_url")
+  status      ProductStatus @default(ACTIVE)
+  providerId  String        @map("provider_id")
+  categoryId  String?       @map("category_id")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  provider AffiliateProvider @relation(fields: [providerId], references: [id])
+  category Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@unique([providerId, externalUrl])
+  @@index([categoryId])
+  @@index([status, createdAt])
+  @@map("products")
 }
