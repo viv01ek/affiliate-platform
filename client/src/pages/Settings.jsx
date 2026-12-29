@@ -42,7 +42,7 @@ export default function Settings() {
   const inputClass = 'w-full border rounded-lg px-3 py-2'
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 space-y-4">
+    <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 space-y-4 max-w-xl mx-auto">
       <h1 className="text-2xl font-bold">Settings</h1>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
@@ -86,3 +86,4 @@ export default function Settings() {
     </form>
   )
 }
+

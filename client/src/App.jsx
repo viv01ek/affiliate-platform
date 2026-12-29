@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
-import Dashboard from './pages/Dashboard.jsx'
+import Discover from './pages/Discover.jsx'
 import Settings from './pages/Settings.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -21,7 +21,7 @@ export default function App() {
           </ProtectedRoute>
         }
       >
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<Discover />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
 
