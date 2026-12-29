@@ -4,6 +4,8 @@ import cookieParser from 'cookie-parser'
 import authRoutes from './modules/auth/auth.routes.js'
 import userRoutes from './modules/users/users.routes.js'
 import productRoutes from './modules/products/products.routes.js'
+import affiliateRoutes from './modules/affiliate/affiliate.routes.js'
+import redirectRoutes from './modules/tracking/redirect.routes.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
 const app = express()
@@ -23,6 +25,9 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/products', productRoutes)
+app.use('/api/affiliate', affiliateRoutes)
+
+app.use('/r', redirectRoutes)
 
 app.use(errorHandler)
 

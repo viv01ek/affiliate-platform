@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 
-export default function SharePanel({ url, title }) {
+export default function SharePanel({ url, title, heading = 'Share this product' }) {
   const [copied, setCopied] = useState(false)
   const inputRef = useRef(null)
 
@@ -32,7 +32,7 @@ export default function SharePanel({ url, title }) {
 
   return (
     <div className="space-y-3">
-      <h2 className="font-semibold">Share this product</h2>
+      <h2 className="font-semibold">{heading}</h2>
 
       <div className="flex gap-2">
         <input
@@ -63,3 +63,4 @@ export default function SharePanel({ url, title }) {
     </div>
   )
 }
+

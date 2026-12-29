@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import AffiliateLinkBox from '../components/AffiliateLinkBox.jsx'
 import SharePanel from '../components/SharePanel.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { api } from '../services/api.js'
 import { formatPrice } from '../utils/formatPrice.js'
 
 export default function ProductDetail() {
   const { id } = useParams()
+  const { user } = useAuth()
   const [product, setProduct] = useState(null)
   const [error, setError] = useState('')
 
@@ -66,7 +69,17 @@ export default function ProductDetail() {
 
               <hr />
 
-              <SharePanel url={shareUrl} title={product.title} />
+              {user ? (
+                <AffiliateLinkBox key={product.id} productId={product.id} title={product.title} />
+              ) : (
+                <>
+                  <SharePanel url={shareUrl} title={product.title} />
+                  <p className="text-sm text-gray-500">
+                    <Link to="/login" className="text-blue-600 underline">Log in</Link> to create your own
+                    affiliate link for this product.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         )}

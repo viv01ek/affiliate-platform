@@ -14,7 +14,8 @@ export default function Navbar() {
     <nav className="bg-white shadow px-6 py-3 flex items-center justify-between">
       <Link to="/" className="font-bold text-blue-600 text-lg">Baby</Link>
       <div className="flex items-center gap-4 text-sm">
-        <Link to="/" className="hover:text-blue-600">Home</Link>
+        <Link to="/" className="hover:text-blue-600">Discover</Link>
+        <Link to="/create" className="hover:text-blue-600">Create link</Link>
         <Link to={`/u/${user.profile.username}`} className="hover:text-blue-600">My profile</Link>
         <Link to="/settings" className="hover:text-blue-600">Settings</Link>
         <button onClick={handleLogout} className="text-gray-600 hover:text-red-600">Log out</button>

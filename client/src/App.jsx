@@ -3,6 +3,7 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Discover from './pages/Discover.jsx'
 import Settings from './pages/Settings.jsx'
+import CreateLink from './pages/CreateLink.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -24,6 +25,7 @@ export default function App() {
         }
       >
         <Route path="/" element={<Discover />} />
+        <Route path="/create" element={<CreateLink />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
 
