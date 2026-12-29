@@ -8,7 +8,7 @@ export function publicUser(user) {
     email: user.email,
     role: user.role,
     profile: user.profile
-      ? { name: user.profile.name, username: user.profile.username }
+      ? { name: user.profile.name, username: user.profile.username, bio: user.profile.bio, profileImage: user.profile.profileImage }
       : null,
   }
 }
@@ -43,3 +43,4 @@ export async function loginUser({ email, password }) {
   if (!passwordOk) throw new AppError('Invalid email or password', 401)
   return user
 }
+

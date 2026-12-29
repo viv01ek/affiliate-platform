@@ -30,6 +30,7 @@ model Profile {
   userId       String  @unique @map("user_id")
   name         String
   username     String  @unique
+  bio          String?
   profileImage String? @map("profile_image")
   user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
