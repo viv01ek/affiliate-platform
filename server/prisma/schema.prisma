@@ -114,7 +114,24 @@ model AffiliateLink {
   product  Product?          @relation(fields: [productId], references: [id], onDelete: SetNull)
   provider AffiliateProvider @relation(fields: [providerId], references: [id])
 
+  clicks Click[]
+
   @@unique([userId, providerId, originalUrl])
   @@index([userId, createdAt])
   @@map("affiliate_links")
+}
+
+model Click {
+  id        String   @id @default(uuid())
+  linkId    String   @map("link_id")
+  referrer  String?
+  userAgent String?  @map("user_agent")
+  ipHash    String?  @map("ip_hash")
+  isBot     Boolean  @default(false) @map("is_bot")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  link AffiliateLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([linkId, createdAt])
+  @@map("clicks")
 }
