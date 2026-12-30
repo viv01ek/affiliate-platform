@@ -16,6 +16,7 @@ export default function Navbar() {
       <div className="flex items-center gap-4 text-sm">
         <Link to="/" className="hover:text-blue-600">Discover</Link>
         <Link to="/create" className="hover:text-blue-600">Create link</Link>
+        <Link to="/wallet" className="hover:text-blue-600">Wallet</Link>
         <Link to="/activity" className="hover:text-blue-600">Activity</Link>
         <Link to={`/u/${user.profile.username}`} className="hover:text-blue-600">My profile</Link>
         <Link to="/settings" className="hover:text-blue-600">Settings</Link>

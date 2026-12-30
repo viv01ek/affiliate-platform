@@ -28,6 +28,8 @@ model User {
   sessions       Session[]
   affiliateLinks AffiliateLink[]
 
+  walletTransactions WalletTransaction[]
+
   @@map("users")
 }
 
@@ -60,9 +62,12 @@ model AffiliateProvider {
   name           String
   slug           String          @unique
   isActive       Boolean         @default(true) @map("is_active")
+  userShareBps   Int             @default(5000) @map("user_share_bps")
   createdAt      DateTime        @default(now()) @map("created_at")
   products       Product[]
   affiliateLinks AffiliateLink[]
+
+  conversions Conversion[]
 
   @@map("affiliate_providers")
 }
@@ -114,7 +119,8 @@ model AffiliateLink {
   product  Product?          @relation(fields: [productId], references: [id], onDelete: SetNull)
   provider AffiliateProvider @relation(fields: [providerId], references: [id])
 
-  clicks Click[]
+  clicks      Click[]
+  conversions Conversion[]
 
   @@unique([userId, providerId, originalUrl])
   @@index([userId, createdAt])
@@ -134,4 +140,57 @@ model Click {
 
   @@index([linkId, createdAt])
   @@map("clicks")
+}
+
+enum TransactionType {
+  COMMISSION
+  ADJUSTMENT
+  WITHDRAWAL
+}
+
+enum TransactionStatus {
+  PENDING
+  CONFIRMED
+  REVERSED
+  WITHDRAWN
+}
+
+model Conversion {
+  id              String   @id @default(uuid())
+  linkId          String   @map("link_id")
+  providerId      String   @map("provider_id")
+  externalOrderId String   @map("external_order_id")
+  saleMinor       Int      @map("sale_minor")
+  commissionMinor Int      @map("commission_minor")
+  currency        String
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  link         AffiliateLink       @relation(fields: [linkId], references: [id])
+  provider     AffiliateProvider   @relation(fields: [providerId], references: [id])
+  transactions WalletTransaction[]
+
+  @@unique([providerId, externalOrderId])
+  @@index([linkId])
+  @@map("conversions")
+}
+
+model WalletTransaction {
+  id                String            @id @default(uuid())
+  userId            String            @map("user_id")
+  type              TransactionType
+  amountMinor       Int               @map("amount_minor")
+  currency          String
+  status            TransactionStatus
+  conversionId      String?           @map("conversion_id")
+  providerReference String?           @map("provider_reference")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+
+  user       User        @relation(fields: [userId], references: [id])
+  conversion Conversion? @relation(fields: [conversionId], references: [id])
+
+  @@unique([conversionId, type])
+  @@index([userId, status])
+  @@index([userId, createdAt])
+  @@map("wallet_transactions")
 }

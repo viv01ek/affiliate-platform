@@ -5,6 +5,7 @@ import Discover from './pages/Discover.jsx'
 import Settings from './pages/Settings.jsx'
 import CreateLink from './pages/CreateLink.jsx'
 import Activity from './pages/Activity.jsx'
+import Wallet from './pages/Wallet.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -27,6 +28,7 @@ export default function App() {
       >
         <Route path="/" element={<Discover />} />
         <Route path="/create" element={<CreateLink />} />
+        <Route path="/wallet" element={<Wallet />} />
         <Route path="/activity" element={<Activity />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
