@@ -20,6 +20,9 @@ export default function Navbar() {
         <Link to="/activity" className="hover:text-blue-600">Activity</Link>
         <Link to={`/u/${user.profile.username}`} className="hover:text-blue-600">My profile</Link>
         <Link to="/settings" className="hover:text-blue-600">Settings</Link>
+        {user.role === 'ADMIN' && (
+          <Link to="/admin" className="text-purple-700 font-medium hover:text-purple-900">Admin</Link>
+        )}
         <button onClick={handleLogout} className="text-gray-600 hover:text-red-600">Log out</button>
       </div>
     </nav>

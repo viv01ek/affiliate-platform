@@ -9,6 +9,7 @@ import trackingRoutes from './modules/tracking/tracking.routes.js'
 import redirectRoutes from './modules/tracking/redirect.routes.js'
 import webhookRoutes from './modules/tracking/webhooks.routes.js'
 import walletRoutes from './modules/wallet/wallet.routes.js'
+import adminRoutes from './modules/admin/admin.routes.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
 const app = express()
@@ -32,6 +33,7 @@ app.use('/api/affiliate', affiliateRoutes)
 app.use('/api/tracking', trackingRoutes)
 app.use('/api/wallet', walletRoutes)
 app.use('/api/webhooks', webhookRoutes)
+app.use('/api/admin', adminRoutes)
 
 app.use('/r', redirectRoutes)
 

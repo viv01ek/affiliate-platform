@@ -14,7 +14,7 @@ const publicSelect = {
 }
 
 // What admins see: the public fields plus the private ones.
-const adminSelect = { ...publicSelect, externalUrl: true, status: true }
+export const adminSelect = { ...publicSelect, externalUrl: true, status: true }
 
 export async function listProducts({ q, category, page, limit }) {
   const where = {
@@ -106,3 +106,4 @@ export async function updateProduct(id, input) {
     select: adminSelect,
   })
 }
+
